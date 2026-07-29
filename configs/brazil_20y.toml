@@ -1,0 +1,23 @@
+[study]
+name = "Brazil 20-year market scenarios"
+start = "2006-01-01"
+periods_per_year = 252
+horizons_years = [1, 3, 5]
+scenarios = 10000
+
+[official_sources]
+bcb_cdi_sgs = 12
+bcb_ipca_sgs = 433
+equity_index = "Ibovespa total return"
+fixed_income_index = "IMA-B 5"
+
+[models]
+enabled = ["log_linear", "gbm", "stationary_bootstrap", "regime_switching"]
+expected_block_length = 21
+volatility_window = 21
+
+[backtest]
+minimum_train_years = 10
+forecast_horizon_years = 1
+step_months = 6
+intervals = [0.80, 0.95]
