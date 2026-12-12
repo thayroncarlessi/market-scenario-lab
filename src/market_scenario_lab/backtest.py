@@ -60,7 +60,7 @@ def walk_forward_backtest(
         raise ValueError("minimum_train_observations must be at least 60")
     if horizon <= 0 or step <= 0:
         raise ValueError("horizon and step must be positive")
-    if minimum_train_observations + horizon >= len(values):
+    if minimum_train_observations + horizon > len(values):
         raise ValueError("series is too short for the requested train window and horizon")
 
     records: list[BacktestRecord] = []
