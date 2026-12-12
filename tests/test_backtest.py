@@ -37,3 +37,16 @@ def test_walk_forward_rejects_impossible_window() -> None:
             step=10,
             scenarios=50,
         )
+
+
+def test_exactly_one_complete_window() -> None:
+    records = walk_forward_backtest(
+        np.linspace(100, 120, 80),
+        model_names=("gbm",),
+        minimum_train_observations=60,
+        horizon=20,
+        step=10,
+        scenarios=100,
+    )
+    assert len(records) == 1
+    assert records[0].origin == 59
